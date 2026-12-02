@@ -1,0 +1,47 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "@/components/ui/toast";
+import { StatCard } from "@/components/common/stat-card";
+import { CalendarIcon, ChartIcon, ClockIcon } from "@/components/icons";
+import { useT } from "@/lib/i18n/locale-provider";
+import { riseStyle } from "@/lib/motion";
+import type { AttendanceData } from "../queries";
+import { AttendanceList } from "./attendance-list";
+import { MarkAttendanceForm } from "./mark-attendance-form";
+import { PeakHoursCard } from "./peak-hours-card";
+
+const nowLabel = () => {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+};
+
+/** Holds the roster so the search form and today's list stay in step. */
+export function AttendanceDesk({ data }: { data: AttendanceData }) {
+  const t = useT();
+  const [roster, setRoster] = useState(data.roster);
+
+  function checkIn(id: string) {
+    const entry = roster.find((r) => r.id === id);
+    if (!entry || entry.checkedInAt) return;
+    setRoster((list) => list.map((r) => (r.id === id ? { ...r, checkedInAt: nowLabel() } : r)));
+    toast(t("attendance.done", { name: entry.name }));
+  }
+
+  const today = roster.filter((r) => r.checkedInAt).sort((a, b) => b.checkedInAt!.localeCompare(a.checkedInAt!));
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
+        <StatCard style={riseStyle(0)} label={t("attendance.statToday")} value={today.length} icon={<ClockIcon size={20} />} iconClassName="bg-success-bg text-success" />
+        <StatCard style={riseStyle(1)} label={t("attendance.statWeek")} value={data.stats.week} icon={<CalendarIcon size={20} />} />
+        <StatCard style={riseStyle(2)} label={t("attendance.statAverage")} value={data.stats.average} icon={<ChartIcon size={20} />} />
+      </div>
+      <PeakHoursCard hours={data.hours} />
+      <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-2">
+        <MarkAttendanceForm roster={roster} onCheckIn={checkIn} />
+        <AttendanceList entries={today} />
+      </div>
+    </div>
+  );
+}
