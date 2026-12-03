@@ -12,6 +12,11 @@ export const gymSettings: GymSettings = {
   timeZone: "Asia/Kolkata",
   defaultLanguage: "en",
   calorieFloor: 1200,
+  latitude: 28.5708,
+  longitude: 77.3261,
+  radiusM: 150,
+  requireLocation: true,
+  requireSelfie: true,
 };
 
 export const announcements: Announcement[] = [

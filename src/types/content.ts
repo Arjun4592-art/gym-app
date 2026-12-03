@@ -55,7 +55,18 @@ export type WorkoutPlan = {
   days: PlanDay[];
 };
 
-export type Meal = { id: string; slot: "early" | "breakfast" | "midMorning" | "lunch" | "preWorkout" | "evening" | "postWorkout" | "dinner" | "bedtime"; items: L; kcal: number };
+/** Foods listed one per line, in two languages. */
+export type FoodList = { en: string[]; hi: string[] };
+
+/** Grams of each macronutrient. Starter values are estimates until a dietitian signs them off. */
+export type Macros = { protein: number; carbs: number; fat: number };
+
+export type Meal = {
+  id: string;
+  slot: "early" | "breakfast" | "midMorning" | "lunch" | "preWorkout" | "evening" | "postWorkout" | "dinner" | "bedtime";
+  foods: FoodList;
+  kcal: number;
+} & Macros;
 
 export type DietPlan = {
   id: string;
@@ -91,6 +102,32 @@ export type GymSettings = {
   timeZone: string;
   defaultLanguage: "en" | "hi-Latn";
   calorieFloor: number;
+  /** Where the gym is. Check-ins from the app are compared with this point. Empty until the owner sets it. */
+  latitude: number | null;
+  longitude: number | null;
+  /** How far from the gym point still counts as being at the gym, in metres. */
+  radiusM: number;
+  /** When on, a check-in from outside the gym area is refused. When off, it is saved and flagged for the owner. */
+  requireLocation: boolean;
+  /** When on, a check-in needs a selfie. When off, it is saved and flagged for the owner. */
+  requireSelfie: boolean;
+};
+
+/** A machine or station in the gym floor. `count` is how many of it the gym has. */
+export type Machine = { id: string; name: string; count: number; bodyParts: BodyPart[] };
+
+/** A check-in made from the member's phone, with the proof the owner can review. */
+export type AppCheckIn = {
+  id: string;
+  memberId: string;
+  name: string;
+  /** ISO date and time of the check-in. */
+  at: string;
+  /** Metres from the gym point, or null when no location was shared. */
+  distanceM: number | null;
+  insideArea: boolean | null;
+  /** Small JPEG as a data address, or null when no photo was taken. */
+  selfie: string | null;
 };
 
 export type WorkoutLogStatus = "completed" | "partial" | "skipped";

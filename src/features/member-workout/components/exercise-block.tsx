@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { ExerciseGuide } from "@/components/common/exercise-guide";
-import { CheckCircleIcon, ChevronDownIcon } from "@/components/icons";
+import { CheckCircleIcon, ChevronDownIcon, FlameIcon } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n/locale-provider";
 import type { DayView } from "../queries";
@@ -17,10 +17,12 @@ type Props = {
   item: DayView["exercises"][number];
   sets: SetState[];
   disabled: boolean;
+  /** Estimated calories burned so far on this exercise. Zero until a set is done. */
+  kcal: number;
   onChange: (index: number, patch: Partial<SetState>) => void;
 };
 
-export function ExerciseBlock({ item, sets, disabled, onChange }: Props) {
+export function ExerciseBlock({ item, sets, disabled, kcal, onChange }: Props) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const { exercise } = item;
@@ -35,7 +37,10 @@ export function ExerciseBlock({ item, sets, disabled, onChange }: Props) {
             {item.restSec > 0 && ` · ${t("memberWorkout.rest", { sec: item.restSec })}`}
           </p>
         </div>
-        {complete && <Badge tone="success"><CheckCircleIcon size={14} strokeWidth={2} />{t("memberWorkout.exerciseDone")}</Badge>}
+        <div className="flex shrink-0 flex-col items-end gap-1.5">
+          {complete && <Badge tone="success"><CheckCircleIcon size={14} strokeWidth={2} />{t("memberWorkout.exerciseDone")}</Badge>}
+          {kcal > 0 && <Badge tone="neutral"><FlameIcon size={14} strokeWidth={2} />{t("calories.about", { kcal })}</Badge>}
+        </div>
       </div>
       <ul className="flex flex-col gap-2">
         {sets.map((s, i) => (

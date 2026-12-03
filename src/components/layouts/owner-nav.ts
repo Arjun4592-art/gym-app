@@ -1,4 +1,4 @@
-import { ActivityIcon, AppleIcon, CalendarCheckIcon, DumbbellIcon, FlameIcon, HomeIcon, MegaphoneIcon, ShieldIcon, SlidersIcon, StaffIcon, UsersIcon, WalletIcon } from "@/components/icons";
+import { ActivityIcon, AppleIcon, CalendarCheckIcon, ClockIcon, DumbbellIcon, FlameIcon, HomeIcon, MegaphoneIcon, ShieldIcon, SlidersIcon, StaffIcon, UsersIcon, WalletIcon } from "@/components/icons";
 import type { MessageKey } from "@/lib/i18n/messages";
 
 export type NavItem = {
@@ -20,6 +20,7 @@ export const ownerNavGroups: NavGroup[] = [
       { href: "/owner", labelKey: "nav.dashboard", icon: HomeIcon, match: "/owner", exact: true },
       { href: "/owner/members", labelKey: "nav.members", icon: UsersIcon, match: "/owner/members" },
       { href: "/owner/attendance", labelKey: "nav.attendance", icon: CalendarCheckIcon, match: "/owner/attendance" },
+      { href: "/owner/machines", labelKey: "nav.machines", icon: ClockIcon, match: "/owner/machines" },
       { href: "/owner/membership-plans", labelKey: "nav.plans", icon: WalletIcon, match: "/owner/membership-plans" },
       { href: "/owner/staff", labelKey: "nav.staff", icon: StaffIcon, match: "/owner/staff" },
     ],

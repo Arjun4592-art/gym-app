@@ -351,3 +351,33 @@ export const VideoIcon = createIcon(
   </>,
   <rect x="3" y="6" width="13" height="12" rx="2.5" />,
 );
+
+/* ---------- Nutrition ---------- */
+const DROP = "M12 3.5c3 3.6 5.5 6.5 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.3 2.5-6.2 5.5-9.8z";
+export const DropIcon = createIcon("DropIcon", <path d={DROP} />, <path d={DROP} />);
+export const WheatIcon = createIcon(
+  "WheatIcon",
+  <>
+    <path d="M12 21V8" />
+    <path d="M12 8c-2.2 0-3.5-1.5-3.5-3.5 2.2 0 3.5 1.5 3.5 3.5zM12 8c2.2 0 3.5-1.5 3.5-3.5-2.2 0-3.5 1.5-3.5 3.5z" />
+    <path d="M12 13c-2.2 0-3.5-1.5-3.5-3.5 2.2 0 3.5 1.5 3.5 3.5zM12 13c2.2 0 3.5-1.5 3.5-3.5-2.2 0-3.5 1.5-3.5 3.5z" />
+    <path d="M12 18c-2.2 0-3.5-1.5-3.5-3.5 2.2 0 3.5 1.5 3.5 3.5zM12 18c2.2 0 3.5-1.5 3.5-3.5-2.2 0-3.5 1.5-3.5 3.5z" />
+  </>,
+  <>
+    <path d="M12 8c-2.2 0-3.5-1.5-3.5-3.5 2.2 0 3.5 1.5 3.5 3.5zM12 8c2.2 0 3.5-1.5 3.5-3.5-2.2 0-3.5 1.5-3.5 3.5z" />
+    <path d="M12 13c-2.2 0-3.5-1.5-3.5-3.5 2.2 0 3.5 1.5 3.5 3.5zM12 13c2.2 0 3.5-1.5 3.5-3.5-2.2 0-3.5 1.5-3.5 3.5z" />
+    <path d="M12 18c-2.2 0-3.5-1.5-3.5-3.5 2.2 0 3.5 1.5 3.5 3.5zM12 18c2.2 0 3.5-1.5 3.5-3.5-2.2 0-3.5 1.5-3.5 3.5z" />
+  </>,
+);
+
+/* ---------- Tools ---------- */
+export const MinusIcon = createIcon("MinusIcon", <path d="M5 12h14" />, <path d="M5 12h14" />);
+const CAMERA = "M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.2-2h6.2l1.2 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z";
+export const CameraIcon = createIcon("CameraIcon", <><path d={CAMERA} /><circle cx="12" cy="13" r="3.2" /></>, <><path d={CAMERA} /><circle cx="12" cy="13" r="3.2" /></>);
+const PIN = "M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0c0 5.4 6.5 11 6.5 11z";
+export const MapPinIcon = createIcon("MapPinIcon", <><path d={PIN} /><circle cx="12" cy="10" r="2.4" /></>, <><path d={PIN} /><circle cx="12" cy="10" r="2.4" /></>);
+export const CopyIcon = createIcon(
+  "CopyIcon",
+  <><rect x="9" y="9" width="10.5" height="10.5" rx="2" /><path d="M5.5 15A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5" /></>,
+  <><rect x="9" y="9" width="10.5" height="10.5" rx="2" /><path d="M5.5 15A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5" /></>,
+);

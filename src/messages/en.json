@@ -43,7 +43,8 @@
     "announcements": "Announcements",
     "requests": "Data requests",
     "activity": "Activity log",
-    "settings": "Settings"
+    "settings": "Settings",
+    "machines": "Machines and timing"
   },
   "status": {
     "active": "Active",
@@ -321,6 +322,20 @@
       "title": "Busiest hours",
       "subtitle": "A typical day, from 5 am to 9 pm",
       "aria": "Check-ins for each hour of a typical day"
+    },
+    "proofs": {
+      "title": "Phone check-ins",
+      "subtitle": "Photo and distance from the gym for every check-in made on a phone.",
+      "flagged": "{count} to review",
+      "empty": "No phone check-ins yet.",
+      "emptyHint": "When a member checks in from the app, their photo and distance show here.",
+      "openPhoto": "Open the photo of {name}",
+      "away": "{metres} m from gym",
+      "outside": "Outside gym area",
+      "noLocation": "No location",
+      "noPhoto": "No photo",
+      "ok": "Photo and location match",
+      "photoAlt": "Check-in selfie of {name}"
     }
   },
   "memberForm": {
@@ -570,6 +585,15 @@
     "dinner": "Dinner",
     "bedtime": "Before bed"
   },
+  "nutrition": {
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fats",
+    "calories": "Calories",
+    "dailyTotal": "Daily total",
+    "estimate": "Calories and nutrition numbers are estimates and vary with portion size.",
+    "macros": "Protein {protein}g · Carbs {carbs}g · Fats {fat}g"
+  },
   "weekday": {
     "d1": "Monday",
     "d2": "Tuesday",
@@ -634,7 +658,14 @@
       "imageAlt": "How to do {name}",
       "badge": "Has demo",
       "saving": "Saving...",
-      "empty": "No demo file yet"
+      "empty": "No demo file yet",
+      "linkLabel": "Or paste a video link",
+      "linkHint": "A YouTube link or a direct link to an mp4 or webm file. An uploaded file is shown first if both exist.",
+      "linkInvalid": "That link cannot be used. Paste a YouTube link or a link ending in .mp4 or .webm.",
+      "linkSaved": "Video link saved.",
+      "linkRemoved": "Video link removed.",
+      "linkSave": "Save link",
+      "linkRemove": "Remove link"
     }
   },
   "workoutPlans": {
@@ -727,6 +758,7 @@
   "dietPlans": {
     "title": "Diet plans",
     "subtitle": "Starter templates built around common Indian foods.",
+    "sheetTitle": "Meal plan",
     "kcalDay": "{kcal} kcal a day",
     "range": "Target {range} kcal",
     "meals": "{count} meals",
@@ -821,7 +853,21 @@
     "calorieFloorHint": "The app warns when a day falls below this number.",
     "saved": "Settings saved.",
     "nameRequired": "Enter the gym name.",
-    "floorInvalid": "Enter a number from 800 to 3000."
+    "floorInvalid": "Enter a number from 800 to 3000.",
+    "checkinSection": "Check-in rules",
+    "checkinHint": "Members check in from their phone with a code, a selfie and their location. Set where the gym is.",
+    "useHere": "Use my current location as the gym",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "radius": "Gym area radius (metres)",
+    "radiusHint": "Members within this distance count as at the gym. 100 to 200 is usual, because GPS is weaker indoors.",
+    "requireLocation": "Refuse check-ins from outside the gym area",
+    "requireLocationHint": "When off, such check-ins are saved and marked for you to review.",
+    "requireSelfie": "Require a selfie",
+    "requireSelfieHint": "When off, check-ins without a photo are saved and marked for you to review.",
+    "placeInvalid": "Enter both latitude and longitude as valid numbers, or leave both empty.",
+    "radiusInvalid": "Enter a number from 30 to 1000.",
+    "placeFilled": "Location filled in. Accuracy is about {metres} m."
   },
   "qrScreen": {
     "title": "Gym check-in screen",
@@ -831,7 +877,9 @@
     "changes": "New code in {seconds} seconds",
     "why": "The code changes every minute, so a photo of it cannot be used from home.",
     "back": "Back to attendance",
-    "qrAria": "QR code for member check-in"
+    "qrAria": "QR code for member check-in",
+    "typeCode": "Or type this code in the app",
+    "codeAria": "Check-in code"
   },
   "memberNav": {
     "home": "Home",
@@ -856,7 +904,7 @@
     "show": "Show password",
     "hide": "Hide password",
     "submit": "Log in",
-    "forgot": "Forgot your password? Ask the gym desk to reset it.",
+    "forgot": "Forgot your password? Ask the gym owner or front desk to reset it. They will give you a temporary password.",
     "errPhone": "Enter your phone number.",
     "errEmail": "Enter a valid email address.",
     "errPassword": "Enter your password.",
@@ -1159,5 +1207,106 @@
         "body": "The gym or the app may update these terms. We will show you before the changes apply."
       }
     }
+  },
+  "machines": {
+    "title": "Machines and timing",
+    "subtitle": "See which machines will be free at what time today, and plan the floor.",
+    "gridTitle": "Machines free by hour, today",
+    "gridAria": "Free machines for each hour of today",
+    "legendFree": "Free",
+    "legendFull": "Last one taken",
+    "legendOver": "More people than machines",
+    "machine": "Machine",
+    "people": "{count} coming",
+    "total": "{count} in gym",
+    "free": "{count} free",
+    "over": "{count} short",
+    "unserved": "No machine in the list trains: {parts}. Members who train these cannot be placed.",
+    "pickHour": "Who is coming",
+    "pickHourHint": "Tap an hour above to see who plans to come and what they train.",
+    "whoAt": "Coming at {hour}",
+    "nobody": "Nobody has picked this hour yet.",
+    "statBusiest": "Busiest hour, {hour}",
+    "statQuietest": "Quietest hour, {hour}",
+    "statOver": "Hours with too many people",
+    "tabPlan": "Today's plan",
+    "tabMachines": "Machines",
+    "note": "Sample data: hours and workout days are examples. A machine counts as taken for the whole hour its member picked. Real numbers come from each member's chosen hour once the backend is connected.",
+    "listTitle": "Machines in your gym",
+    "countFor": "How many {name}",
+    "fewer": "One fewer {name}",
+    "more": "One more {name}",
+    "remove": "Remove {name}",
+    "addTitle": "Add a machine",
+    "name": "Machine name",
+    "howMany": "How many do you have",
+    "trains": "What it trains",
+    "nameRequired": "Enter the machine name.",
+    "partsRequired": "Pick at least one body part.",
+    "add": "Add machine",
+    "added": "{name} added.",
+    "removeTitle": "Remove {name}?",
+    "removeBody": "It disappears from the planner. Members are not affected.",
+    "removeConfirm": "Remove machine"
+  },
+  "slotPicker": {
+    "title": "When will you come today?",
+    "hint": "Tell the gym your hour so machines are free for you.",
+    "chosen": "You plan to come at {hour}.",
+    "saved": "Saved. See you at {hour}.",
+    "none": "Not sure yet"
+  },
+  "calories": {
+    "about": "About {kcal} kcal",
+    "note": "Calories burned are an estimate from your weight, the sets you finished and your rest time. A fitness watch is more exact."
+  },
+  "resetPassword": {
+    "button": "Reset password",
+    "title": "Reset password for {name}?",
+    "body": "A new temporary password is made and the old one stops working. {name} must choose a new password at the next login.",
+    "confirm": "Reset password",
+    "doneTitle": "New password for {name}",
+    "doneBody": "Give {name} this temporary password in person or by phone. They will be asked to set their own when they log in.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the password and copy it by hand.",
+    "once": "This password is shown only now. If it is lost, reset again.",
+    "done": "Done"
+  },
+  "checkin": {
+    "title": "Check in",
+    "subtitle": "Three quick steps so the gym knows you are really here.",
+    "expired": "Check-in needs an active membership. Please ask the front desk.",
+    "doneTitle": "You are checked in",
+    "doneAt": "Checked in at {time}. Have a great workout!",
+    "toWorkout": "Go to today's workout",
+    "stepCode": "Enter the code on the gym screen",
+    "codeLabel": "6-digit code",
+    "codeHint": "The screen at the front desk shows a new code every minute.",
+    "stepLocation": "Share your location",
+    "shareLocation": "Share my location",
+    "locationShared": "Location shared.",
+    "insideArea": "You are about {metres} m from the gym. You are in the gym area.",
+    "outsideArea": "You are about {metres} m from the gym. That is outside the gym area.",
+    "locFail": {
+      "denied": "Location is blocked. Allow location for this site in your browser settings and try again.",
+      "unavailable": "Your phone could not find your location. Move near a window and try again.",
+      "timeout": "Finding your location took too long. Try again."
+    },
+    "stepSelfie": "Take a selfie",
+    "openCamera": "Open camera",
+    "snap": "Take photo",
+    "retake": "Take again",
+    "cameraAria": "Camera preview",
+    "selfieAlt": "Your check-in selfie",
+    "cameraBlocked": "The camera could not open. Allow camera access for this site, or use your phone's camera app.",
+    "useCameraApp": "Use the camera app",
+    "errCode": "That code is not right or has expired. Check the screen and type the new code.",
+    "errNeedLocation": "Share your location first. The gym needs to see you are here.",
+    "errOutside": "You are about {metres} m away, outside the gym area. Check-in works only at the gym.",
+    "errNeedSelfie": "Take a selfie to finish checking in.",
+    "privacy": "Your photo and location are used only to confirm you are at the gym. Only the gym owner and front desk can see them.",
+    "submit": "Check in",
+    "done": "You are checked in."
   }
 }

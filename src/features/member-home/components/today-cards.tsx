@@ -59,6 +59,7 @@ export function DietCard({ diet }: { diet: MemberHomeData["diet"] }) {
           <div>
             <p className="text-xl font-bold">{t("memberHome.dietKcal", { kcal: formatNumber(diet.kcal) })}</p>
             <p className="mt-1 text-sm text-muted">{localized(diet.planName, locale)}</p>
+            <p className="mt-2 text-xs font-semibold text-muted">{t("nutrition.macros", { protein: diet.protein, carbs: diet.carbs, fat: diet.fat })}</p>
           </div>
           <Link href="/member/diet" className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}>
             {t("memberHome.dietSee")}

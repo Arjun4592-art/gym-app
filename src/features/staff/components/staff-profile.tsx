@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { toast } from "@/components/ui/toast";
 import { ReasonDialog } from "@/components/common/reason-dialog";
+import { ResetPasswordButton } from "@/components/common/reset-password-button";
 import { LockIcon, MailIcon, PhoneIcon, UsersIcon } from "@/components/icons";
 import { formatShortDate } from "@/lib/format";
 import { useT } from "@/lib/i18n/locale-provider";
@@ -49,6 +50,8 @@ export function StaffProfile({ profile, today }: { profile: Profile; today: stri
           </div>
         </div>
         {!isOwner && (
+          <div className="relative flex flex-wrap gap-3">
+            <ResetPasswordButton name={profile.name} onDark />
           <Button
             variant="outline"
             className="relative border-on-dark-muted/40 bg-transparent text-on-dark hover:bg-ink-raised"
@@ -56,6 +59,7 @@ export function StaffProfile({ profile, today }: { profile: Profile; today: stri
           >
             {active ? t("staffProfile.deactivate") : t("staffProfile.reactivate")}
           </Button>
+          </div>
         )}
       </Card>
 

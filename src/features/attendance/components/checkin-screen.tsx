@@ -6,12 +6,8 @@ import { ArrowLeftIcon } from "@/components/icons";
 import { LogoMark } from "@/components/icons/logo-mark";
 import { LanguageSwitch } from "@/components/common/language-switch";
 import { QrCode } from "@/components/common/qr-code";
+import { CODE_WINDOW_SECONDS as WINDOW_SECONDS, codeFor, minuteOf } from "@/lib/checkin-code";
 import { useT } from "@/lib/i18n/locale-provider";
-
-const WINDOW_SECONDS = 60;
-
-/** The code is the minute number. A real server signs it with a gym secret so it cannot be guessed. */
-const codeFor = (minute: number) => `GYM-IRONTEMPLE-${minute}`;
 
 /** Front-desk screen: a QR code that changes every minute, so a photo of it is useless from home. */
 export function CheckinScreen({ gymName }: { gymName: string }) {
@@ -25,7 +21,7 @@ export function CheckinScreen({ gymName }: { gymName: string }) {
     return () => clearInterval(id);
   }, []);
 
-  const minute = now === null ? null : Math.floor(now / (WINDOW_SECONDS * 1000));
+  const minute = now === null ? null : minuteOf(now);
   const seconds = now === null ? WINDOW_SECONDS : WINDOW_SECONDS - Math.floor((now / 1000) % WINDOW_SECONDS);
 
   return (
@@ -44,8 +40,14 @@ export function CheckinScreen({ gymName }: { gymName: string }) {
         <p className="max-w-md text-base text-on-dark-muted">{t("qrScreen.hint")}</p>
       </div>
       <div className="relative rounded-shell bg-card p-5 shadow-float">
-        {minute !== null ? <QrCode value={codeFor(minute)} label={t("qrScreen.qrAria")} className="size-[min(70vw,320px)]" /> : <div className="size-[min(70vw,320px)]" aria-hidden="true" />}
+        {minute !== null ? <QrCode value={`GYM-CHECKIN-${codeFor(minute)}`} label={t("qrScreen.qrAria")} className="size-[min(70vw,320px)]" /> : <div className="size-[min(70vw,320px)]" aria-hidden="true" />}
       </div>
+      {minute !== null && (
+        <div className="relative flex flex-col items-center gap-1">
+          <p className="text-sm text-on-dark-muted">{t("qrScreen.typeCode")}</p>
+          <p className="font-mono text-5xl font-bold tracking-[0.25em] text-primary" aria-label={t("qrScreen.codeAria")}>{codeFor(minute)}</p>
+        </div>
+      )}
       <div className="relative flex flex-col items-center gap-2">
         <p className="rounded-full bg-primary px-5 py-2 text-sm font-bold text-on-primary" aria-live="off">{t("qrScreen.changes", { seconds })}</p>
         <p className="max-w-md text-sm text-on-dark-muted">{t("qrScreen.why")}</p>

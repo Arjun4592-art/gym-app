@@ -14,6 +14,10 @@ export type DayView = {
 
 export type MemberWorkoutData = {
   firstName: string;
+  /** Used for the calories-burned estimate. */
+  weightKg: number;
+  /** The member's own id and today's body parts, for the gym-time picker. */
+  memberId: string;
   hasPlan: boolean;
   canLog: boolean;
   isRest: boolean;
@@ -39,7 +43,7 @@ export async function getMemberWorkout(): Promise<MemberWorkoutData> {
   const ctx = getMemberContext();
   const plan = ctx.workoutPlan;
   const canLog = ctx.status !== "expired";
-  if (!plan) return { firstName: ctx.firstName, hasPlan: false, canLog, isRest: false, today: null, alternative: null, recent: [] };
+  if (!plan) return { firstName: ctx.firstName, weightKg: ctx.member.weightKg, memberId: ctx.member.id, hasPlan: false, canLog, isRest: false, today: null, alternative: null, recent: [] };
   const today = resolveToday(plan, ctx.logs, ctx.today);
   const parts = [...new Set(plan.days.flatMap((d) => d.bodyParts))];
   const recent = parts.map((part) => {
@@ -48,6 +52,8 @@ export async function getMemberWorkout(): Promise<MemberWorkoutData> {
   });
   return {
     firstName: ctx.firstName,
+    weightKg: ctx.member.weightKg,
+    memberId: ctx.member.id,
     hasPlan: true,
     canLog,
     isRest: today.isRest,

@@ -7,12 +7,14 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/common/page-header";
 import { EmptyState } from "@/components/common/empty-state";
-import { DumbbellIcon, InfoIcon, MoonIcon } from "@/components/icons";
+import { DumbbellIcon, FlameIcon, InfoIcon, MoonIcon } from "@/components/icons";
+import { exerciseKcal } from "@/lib/calories";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import { localized } from "@/lib/i18n/localized";
 import type { WorkoutLogStatus } from "@/types/content";
 import type { DayView, MemberWorkoutData } from "../queries";
 import { ExerciseBlock, type SetState } from "./exercise-block";
+import { GymTimePicker } from "./gym-time-picker";
 import { RecentParts } from "./recent-parts";
 import { WorkoutSummary } from "./workout-summary";
 
@@ -30,6 +32,17 @@ export function WorkoutGuide({ data }: { data: MemberWorkoutData }) {
     const all = Object.values(sets).flat();
     return { done: all.filter((s) => s.done).length, total: all.length };
   }, [sets]);
+
+  // Calories burned: an estimate from the member's weight, the sets they ticked and the rest between them.
+  const kcalById = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const item of day?.exercises ?? []) {
+      const doneReps = (sets[item.exercise.id] ?? []).filter((s) => s.done).map((s) => Number(s.reps) || 0);
+      out[item.exercise.id] = doneReps.length ? exerciseKcal({ equipment: item.exercise.equipment, weightKg: data.weightKg, restSec: item.restSec, doneReps }) : 0;
+    }
+    return out;
+  }, [day, sets, data.weightKg]);
+  const totalKcal = Object.values(kcalById).reduce((a, b) => a + b, 0);
 
   if (!data.hasPlan || !data.today) {
     return <EmptyState icon={<DumbbellIcon size={32} />} title={t("memberWorkout.noPlan")} />;
@@ -72,6 +85,7 @@ export function WorkoutGuide({ data }: { data: MemberWorkoutData }) {
           sets={totals.done}
           bodyParts={activeDay.bodyParts}
           firstName={data.firstName}
+          kcal={totalKcal}
         />
       </div>
     );
@@ -88,6 +102,7 @@ export function WorkoutGuide({ data }: { data: MemberWorkoutData }) {
         subtitle={activeDay.bodyParts.map((b) => t(`bodyPart.${b}`)).join(" · ")}
         actions={<Link href="/member/workout/history" className={buttonVariants({ variant: "outline" })}>{t("memberWorkout.history")}</Link>}
       />
+      {data.canLog && <GymTimePicker memberId={data.memberId} />}
       {!data.canLog && <p className="flex items-start gap-3 rounded-control bg-warning-bg p-4 text-sm text-warning"><InfoIcon size={20} className="mt-0.5 shrink-0" />{t("memberWorkout.readOnly")}</p>}
       <p className="flex items-start gap-3 rounded-control bg-subtle/60 p-4 text-sm text-muted"><InfoIcon size={20} className="mt-0.5 shrink-0" />{t("safety.workout")} {t("safety.newPlan")}</p>
       {activeDay.hiddenCount > 0 && <p className="text-sm text-muted">{t("memberWorkout.hidden", { count: activeDay.hiddenCount })}</p>}
@@ -98,13 +113,14 @@ export function WorkoutGuide({ data }: { data: MemberWorkoutData }) {
           <div className="sticky top-16 z-20 -mx-4 bg-background/90 px-4 py-3 backdrop-blur-md sm:-mx-8 sm:px-8">
             <div className="flex items-center justify-between gap-3 text-sm font-semibold">
               <span>{t("memberWorkout.progress", { done: totals.done, total: totals.total })}</span>
+              {totalKcal > 0 && <span className="inline-flex items-center gap-1.5 text-muted"><FlameIcon size={16} />{t("calories.about", { kcal: totalKcal })}</span>}
             </div>
             <Progress value={totals.total ? (totals.done / totals.total) * 100 : 0} label={t("memberWorkout.progressAria")} className="mt-2" />
           </div>
           <ul className="flex flex-col gap-4">
             {activeDay.exercises.map((item) => (
               <li key={item.exercise.id}>
-                <ExerciseBlock item={item} sets={sets[item.exercise.id] ?? []} disabled={!data.canLog} onChange={(i, patch) => update(item.exercise.id, i, patch)} />
+                <ExerciseBlock item={item} sets={sets[item.exercise.id] ?? []} disabled={!data.canLog} kcal={kcalById[item.exercise.id] ?? 0} onChange={(i, patch) => update(item.exercise.id, i, patch)} />
               </li>
             ))}
           </ul>

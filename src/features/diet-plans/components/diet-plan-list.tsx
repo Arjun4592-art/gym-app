@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/common/page-header";
 import { AppleIcon, ArrowRightIcon } from "@/components/icons";
-import { dietTotal } from "@/data/sample-diets";
+import { dietMacros, dietTotal } from "@/data/sample-diets";
 import { formatNumber } from "@/lib/format";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import { localized } from "@/lib/i18n/localized";
@@ -32,7 +32,10 @@ export function DietPlanList({ plans }: { plans: DietPlan[] }) {
                   <Badge tone="neutral">{t("dietPlans.meals", { count: plan.meals.length })}</Badge>
                   <ArrowRightIcon size={18} className="ml-auto text-muted" />
                 </div>
-                <p className="text-sm font-semibold">{t("dietPlans.kcalDay", { kcal: formatNumber(dietTotal(plan)) })}</p>
+                <div>
+                  <p className="text-sm font-semibold">{t("dietPlans.kcalDay", { kcal: formatNumber(dietTotal(plan)) })}</p>
+                  <p className="mt-1 text-xs text-muted">{t("nutrition.macros", dietMacros(plan))}</p>
+                </div>
               </Card>
             </Link>
           </li>

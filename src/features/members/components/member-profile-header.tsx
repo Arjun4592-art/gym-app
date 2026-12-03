@@ -3,6 +3,7 @@
 import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { AnimatedNumber } from "@/components/common/animated-number";
+import { ResetPasswordButton } from "@/components/common/reset-password-button";
 import { StatusBadge } from "@/components/common/status-badge";
 import { PhoneIcon } from "@/components/icons";
 import { formatDate } from "@/lib/format";
@@ -41,7 +42,10 @@ export function MemberProfileHeader({ name, phone, status, joinedDate, planName,
             </p>
           )}
         </div>
-        <MarkAttendanceButton name={name} disabled={expired} />
+        <div className="flex flex-wrap gap-3 md:justify-end">
+          <ResetPasswordButton name={name} onDark />
+          <MarkAttendanceButton name={name} disabled={expired} />
+        </div>
       </div>
     </Card>
   );

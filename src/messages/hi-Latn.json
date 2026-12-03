@@ -43,7 +43,8 @@
     "announcements": "Announcements",
     "requests": "Data requests",
     "activity": "Activity log",
-    "settings": "Settings"
+    "settings": "Settings",
+    "machines": "Machines aur timing"
   },
   "status": {
     "active": "Active",
@@ -321,6 +322,20 @@
       "title": "Sabse vyast ghante",
       "subtitle": "Ek aam din, subah 5 se raat 9 baje tak",
       "aria": "Ek aam din ke har ghante ke check-ins"
+    },
+    "proofs": {
+      "title": "Phone se check-in",
+      "subtitle": "Phone se hue har check-in ki photo aur gym se doori.",
+      "flagged": "{count} dekhne hain",
+      "empty": "Abhi tak phone se koi check-in nahi.",
+      "emptyHint": "Jab koi member app se check-in karega, uski photo aur doori yahan dikhegi.",
+      "openPhoto": "{name} ki photo kholein",
+      "away": "gym se {metres} m",
+      "outside": "Gym area ke bahar",
+      "noLocation": "Location nahi",
+      "noPhoto": "Photo nahi",
+      "ok": "Photo aur location sahi",
+      "photoAlt": "{name} ki check-in selfie"
     }
   },
   "memberForm": {
@@ -570,6 +585,15 @@
     "dinner": "Raat ka khana",
     "bedtime": "Sone se pehle"
   },
+  "nutrition": {
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fats",
+    "calories": "Calories",
+    "dailyTotal": "Din ka total",
+    "estimate": "Calories aur nutrition ke number andaaze hain, portion ke hisaab se badalte hain.",
+    "macros": "Protein {protein}g · Carbs {carbs}g · Fats {fat}g"
+  },
   "weekday": {
     "d1": "Somvar",
     "d2": "Mangalvar",
@@ -634,7 +658,14 @@
       "imageAlt": "{name} kaise karein",
       "badge": "Demo hai",
       "saving": "Save ho raha hai...",
-      "empty": "Abhi koi demo file nahi"
+      "empty": "Abhi koi demo file nahi",
+      "linkLabel": "Ya video ka link paste karein",
+      "linkHint": "YouTube link ya mp4 ya webm file ka seedha link. Dono hon to upload ki hui file pehle dikhti hai.",
+      "linkInvalid": "Yeh link use nahi ho sakta. YouTube link ya .mp4 ya .webm par khatam hone wala link paste karein.",
+      "linkSaved": "Video link save ho gaya.",
+      "linkRemoved": "Video link hata diya.",
+      "linkSave": "Link save karein",
+      "linkRemove": "Link hatayein"
     }
   },
   "workoutPlans": {
@@ -727,6 +758,7 @@
   "dietPlans": {
     "title": "Diet plans",
     "subtitle": "Aam bhartiya khane par bane starter templates.",
+    "sheetTitle": "Meal plan",
     "kcalDay": "Din ke {kcal} kcal",
     "range": "Target {range} kcal",
     "meals": "{count} meals",
@@ -821,7 +853,21 @@
     "calorieFloorHint": "Din is number se kam hone par app chetavni deta hai.",
     "saved": "Settings save ho gayi.",
     "nameRequired": "Gym ka naam likhiye.",
-    "floorInvalid": "800 se 3000 ke beech number likhiye."
+    "floorInvalid": "800 se 3000 ke beech number likhiye.",
+    "checkinSection": "Check-in ke niyam",
+    "checkinHint": "Members phone se code, selfie aur location ke saath check-in karte hain. Gym kahan hai yeh set karein.",
+    "useHere": "Meri abhi ki location ko gym maanein",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "radius": "Gym area ka radius (metre)",
+    "radiusHint": "Is doori ke andar wale members gym mein maane jaate hain. 100 se 200 theek rehta hai, kyunki andar GPS kamzor hota hai.",
+    "requireLocation": "Gym area ke bahar se check-in mana karein",
+    "requireLocationHint": "Band hone par aise check-in save hote hain aur aapko dekhne ke liye mark hote hain.",
+    "requireSelfie": "Selfie zaroori karein",
+    "requireSelfieHint": "Band hone par bina photo ke check-in save hote hain aur aapko dekhne ke liye mark hote hain.",
+    "placeInvalid": "Latitude aur longitude dono sahi number mein likhein, ya dono khaali chhodein.",
+    "radiusInvalid": "30 se 1000 ke beech ka number likhein.",
+    "placeFilled": "Location bhar di gayi. Sahi hone ka andaaza lagbhag {metres} m."
   },
   "qrScreen": {
     "title": "Gym check-in screen",
@@ -831,7 +877,9 @@
     "changes": "Naya code {seconds} second mein",
     "why": "Code har minute badalta hai, isliye uski photo se ghar se check-in nahi ho sakta.",
     "back": "Attendance par wapas",
-    "qrAria": "Member check-in ka QR code"
+    "qrAria": "Member check-in ka QR code",
+    "typeCode": "Ya yeh code app mein likhein",
+    "codeAria": "Check-in code"
   },
   "memberNav": {
     "home": "Home",
@@ -856,7 +904,7 @@
     "show": "Password dikhayein",
     "hide": "Password chhupayein",
     "submit": "Login karein",
-    "forgot": "Password bhool gaye? Gym desk se reset karwayein.",
+    "forgot": "Password bhool gaye? Gym owner ya front desk se reset karwayein. Woh aapko temporary password denge.",
     "errPhone": "Apna phone number likhiye.",
     "errEmail": "Sahi email address likhiye.",
     "errPassword": "Apna password likhiye.",
@@ -1159,5 +1207,106 @@
         "body": "Gym ya app in sharton ko badal sakte hain. Badlav lagu hone se pehle hum aapko dikhayenge."
       }
     }
+  },
+  "machines": {
+    "title": "Machines aur timing",
+    "subtitle": "Dekhein aaj kis time kaun si machine khaali rahegi, aur floor ka plan banayein.",
+    "gridTitle": "Aaj ghante ke hisaab se khaali machines",
+    "gridAria": "Aaj ke har ghante ke liye khaali machines",
+    "legendFree": "Khaali",
+    "legendFull": "Aakhri machine bhi li gayi",
+    "legendOver": "Machine se zyada log",
+    "machine": "Machine",
+    "people": "{count} aa rahe",
+    "total": "Gym mein {count}",
+    "free": "{count} khaali",
+    "over": "{count} kam",
+    "unserved": "List mein koi machine in ke liye nahi hai: {parts}. In ko train karne wale members ko jagah nahi mil sakti.",
+    "pickHour": "Kaun aa raha hai",
+    "pickHourHint": "Upar koi ghanta dabayein, dekhne ke liye kaun aayega aur kya train karega.",
+    "whoAt": "{hour} par aane wale",
+    "nobody": "Is ghante ke liye abhi kisi ne nahi chuna.",
+    "statBusiest": "Sabse busy ghanta, {hour}",
+    "statQuietest": "Sabse shaant ghanta, {hour}",
+    "statOver": "Bahut zyada logon wale ghante",
+    "tabPlan": "Aaj ka plan",
+    "tabMachines": "Machines",
+    "note": "Sample data: ghante aur workout din udaharan hain. Machine us poore ghante ke liye bhari maani jaati hai jo member ne chuna. Backend judne par asli number har member ke chune ghante se aayenge.",
+    "listTitle": "Aapke gym ki machines",
+    "countFor": "{name} kitni hain",
+    "fewer": "{name} ek kam",
+    "more": "{name} ek zyada",
+    "remove": "{name} hatayein",
+    "addTitle": "Machine jodein",
+    "name": "Machine ka naam",
+    "howMany": "Aapke paas kitni hain",
+    "trains": "Kis part ko train karti hai",
+    "nameRequired": "Machine ka naam likhein.",
+    "partsRequired": "Kam se kam ek body part chunein.",
+    "add": "Machine jodein",
+    "added": "{name} jod di gayi.",
+    "removeTitle": "{name} hatayein?",
+    "removeBody": "Yeh planner se hat jayegi. Members par koi asar nahi.",
+    "removeConfirm": "Machine hatayein"
+  },
+  "slotPicker": {
+    "title": "Aaj kis time aayenge?",
+    "hint": "Gym ko apna ghanta batayein taaki machine aapke liye khaali rahe.",
+    "chosen": "Aap {hour} par aane wale hain.",
+    "saved": "Save ho gaya. {hour} par milte hain.",
+    "none": "Abhi pata nahi"
+  },
+  "calories": {
+    "about": "Lagbhag {kcal} kcal",
+    "note": "Burn hui calories aapke weight, poore kiye sets aur rest time se lagaya andaaza hain. Fitness watch zyada sahi batati hai."
+  },
+  "resetPassword": {
+    "button": "Password reset karein",
+    "title": "{name} ka password reset karein?",
+    "body": "Naya temporary password banega aur purana band ho jayega. {name} ko agle login par naya password chunna hoga.",
+    "confirm": "Password reset karein",
+    "doneTitle": "{name} ka naya password",
+    "doneBody": "{name} ko yeh temporary password aamne-saamne ya phone par batayein. Login par unse apna password set karne ko kaha jayega.",
+    "copy": "Copy",
+    "copied": "Copy ho gaya",
+    "copyFailed": "Copy nahi hua. Password select karke haath se copy karein.",
+    "once": "Yeh password sirf abhi dikhta hai. Kho jaye to dobara reset karein.",
+    "done": "Ho gaya"
+  },
+  "checkin": {
+    "title": "Check in",
+    "subtitle": "Teen chhote step, taaki gym ko pata chale aap sach mein yahan hain.",
+    "expired": "Check-in ke liye active membership chahiye. Kripya front desk se poochhein.",
+    "doneTitle": "Aapka check-in ho gaya",
+    "doneAt": "{time} par check-in hua. Badhiya workout karein!",
+    "toWorkout": "Aaj ke workout par jayein",
+    "stepCode": "Gym screen par dikha code daalein",
+    "codeLabel": "6 ank ka code",
+    "codeHint": "Front desk ki screen har minute naya code dikhati hai.",
+    "stepLocation": "Apni location share karein",
+    "shareLocation": "Meri location share karein",
+    "locationShared": "Location share ho gayi.",
+    "insideArea": "Aap gym se lagbhag {metres} m door hain. Aap gym ke area mein hain.",
+    "outsideArea": "Aap gym se lagbhag {metres} m door hain. Yeh gym ke area ke bahar hai.",
+    "locFail": {
+      "denied": "Location band hai. Browser settings mein is site ke liye location allow karke dobara try karein.",
+      "unavailable": "Phone aapki location nahi dhoondh paaya. Khidki ke paas jaakar dobara try karein.",
+      "timeout": "Location dhoondhne mein bahut time laga. Dobara try karein."
+    },
+    "stepSelfie": "Selfie lein",
+    "openCamera": "Camera kholein",
+    "snap": "Photo lein",
+    "retake": "Dobara lein",
+    "cameraAria": "Camera preview",
+    "selfieAlt": "Aapki check-in selfie",
+    "cameraBlocked": "Camera nahi khul paaya. Is site ke liye camera allow karein, ya phone ka camera app use karein.",
+    "useCameraApp": "Camera app use karein",
+    "errCode": "Yeh code sahi nahi hai ya purana ho gaya. Screen dekhkar naya code daalein.",
+    "errNeedLocation": "Pehle apni location share karein. Gym ko dekhna hai ki aap yahan hain.",
+    "errOutside": "Aap lagbhag {metres} m door hain, gym ke area ke bahar. Check-in sirf gym mein hota hai.",
+    "errNeedSelfie": "Check-in poora karne ke liye selfie lein.",
+    "privacy": "Aapki photo aur location sirf yeh dekhne ke liye hain ki aap gym mein hain. Sirf gym owner aur front desk inhe dekh sakte hain.",
+    "submit": "Check in karein",
+    "done": "Aapka check-in ho gaya."
   }
 }
